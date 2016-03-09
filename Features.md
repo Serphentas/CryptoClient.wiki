@@ -1,3 +1,10 @@
+To do:
+* Commander view on the DefaultFrame
+* Remote access to cloud service
+* Proper authentication using SSLSocket
+* UI adjustments
+* Logging (for crashes, etc.)
+
 Latest commit:
 * Encryption/decryption of local files
 * Paralleled encryption/decryption (causes a memory leak: see issue #1)
