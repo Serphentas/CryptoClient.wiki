@@ -7,8 +7,9 @@ To do:
 
 Latest commit:
 * Encryption/decryption of local files
-* Paralleled encryption/decryption (causes a memory leak: see issue #1)
-    * Each select file will be process by its own Thread, effectively processing all files at the same time
+    * Parallelized mode available (causes a memory leak: see issue #1)
+        * Each select file will be process by its own Thread, effectively processing all files at the same time
+* Plaintext authentication, using SHA384
 
 v0.1:
 * Encryption/decryption of local files
