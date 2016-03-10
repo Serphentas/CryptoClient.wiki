@@ -1,7 +1,9 @@
 To do:
 * Commander view on the DefaultFrame
 * Remote access to cloud service
-* Proper authentication using SSLSocket
+* Proper authentication using TLS and scrypt (or another proper KDF)
+* File/directory sharing via a unique access link, possibly protected by a password
+    * ACLs
 * UI adjustments
 * Logging (for crashes, etc.)
 
