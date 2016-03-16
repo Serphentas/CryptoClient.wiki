@@ -1,9 +1,12 @@
 To do:
 * Commander view on the DefaultFrame
-* Remote access to cloud service
+    * Local files on the left, remote ones on the right
+    * Drag and drop support (both internal and external drags/drops)
 * Proper authentication using TLS and scrypt (or another decent KDF)
-* File/directory sharing via a unique access link, possibly protected by a password
+* Filesystem implementation
+    * Basic commands (mkdir, rm, mv, cp, etc.), to be use through a context menu when right-clicking one or more items
     * ACLs
+* File/directory sharing via a unique access link, possibly protected by a password
 * UI adjustments
 * Logging (for crashes, etc.)
 
@@ -14,7 +17,7 @@ Latest commit:
 * Authentication over TLS, using SHA384
     * Two rounds:
         * First, the client sends its username and password over TLS to the authentication server and this one checks for a match. If correct, the client receives a unique random token. Finally, it closes the TLS connection.
-        * Second, the user sends its username and the previously received token over TLS. The **data** server checks if an entry username:token exists. If yes, the connection stays open and data may flow. Else it is closed.
+        * Second, the user sends its username and the previously received token over TLS to the **data** server checks. This one checks if an entry username:token exists. If yes, the connection stays open and data may flow. Else it is closed.
 
 v0.1:
 * Encryption/decryption of local files
