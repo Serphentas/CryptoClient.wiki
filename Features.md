@@ -12,7 +12,7 @@ To do:
 
 Latest commit:
 * Encryption/decryption of local files
-    * Parallelized mode available (causes a memory leak: see issue #1)
+    * Parallelized mode available ([causes a memory leak](https://github.com/Serphentas/CryptoClient/issues/1))
         * Each select file will be process by its own Thread, effectively processing all files at the same time
 * Authentication over TLS, using SHA384
     * Two rounds:
