@@ -1,1 +1,5 @@
 Welcome to the CryptoClient wiki!
+
+This place will be populated later on, but for now you can check out these two pages:
+* [Encryption scheme](https://github.com/Serphentas/CryptoClient/wiki/Encryption-scheme)
+* [Features](https://github.com/Serphentas/CryptoClient/wiki/Features)
