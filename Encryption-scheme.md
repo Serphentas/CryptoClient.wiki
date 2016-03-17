@@ -1,4 +1,5 @@
 **draft**
+
 The client is responsible for encrypting/decrypting files as they are sent/received. The following setup is used:
 
 * Cipher: AES-256
@@ -19,4 +20,5 @@ Decryption:
 * The input file is processed either in stream or "whole" mode (see below for more information)
 
 Stream and "whole" mode:
+
 If a given file is smaller or equal to 1MiB, it is loaded in whole for a faster processing. Else, it is streamed in chunks of 1KiB to avoid wasting memory.
