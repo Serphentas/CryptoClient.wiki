@@ -1,16 +1,19 @@
 To do:
-* Proper authentication using TLS and scrypt (or another decent KDF)
+* Proper authentication using an encrypted channel and scrypt for the password (or another decent KDF)
+    * Actually, this is done by the FTPS server
 * Shared folder
-    * To be synced across all devices, whereas the DefaultFrame is used on a per-file basis
-* Commander view on the DefaultFrame
-    * Local files on the left, remote ones on the right
-    * Drag and drop support (both within and from/to the client)
-* Filesystem implementation
-    * Basic commands (mkdir, rm, mv, cp, etc.), to be use through a context menu when right-clicking one or more items
-    * ACLs
+    * To be synced across all devices, whereas content on the DefaultFrame is managed on a per-item(s) basis
+* Single view on the DefaultFrame (unsynced remote files)
+    * Upload using the "Open" menu under File
+    * Download by right-clicking one or more items and choosing "Download"
+    * Drag and drop support for both DL and UL (from/to the client)
+* File transactions with FTP over TLS (aka FTPS)
+    * Explicit mode, using AES-256 w/ GCM
 * File/directory sharing via a unique access link, possibly protected by a password
+    * ACLs
 * UI adjustments
     * Options menu
+    * Populate Preferences menu
 * Benchmarking tool
 * Logging (for crashes, etc.)
 
