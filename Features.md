@@ -16,9 +16,11 @@
 ### Latest commit:
 * File transactions with FTP
 * Single view on the DefaultFrame (unsynced remote files)
-    * Upload using the "Open" menu under File
-    * Download by right-clicking one or more items and choosing "Download"
-    * Delete by right-clicking one or more items and choosing "Delete"
+    * Basic functions
+        * Upload using the "Open" menu under File
+        * Download by right-clicking one or more items and choosing "Download"
+        * Delete by right-clicking one or more items and choosing "Delete"
+    * Set a download folder from the Preferences menu, or get asked for one each time
 * On-the-fly encryption/decryption
     * Local files can be sent and retrieved to/from the FTP server, with on-the-fly (achieved with GCMCipher)
 
