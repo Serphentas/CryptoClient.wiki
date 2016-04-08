@@ -16,6 +16,7 @@ The client is responsible for encrypting/decrypting files as they are sent/recei
 **Cryptographic constants**
 * Cipher: AES-256
 * Mode of operation: GCM
+_Note: AES w/ GCM might be swapped for ChaCha20/Poly1305 due to the attack vectors that affect GCM._
 * Nonce length: 96 bits
 * GCM tag length: 128 bits
 
