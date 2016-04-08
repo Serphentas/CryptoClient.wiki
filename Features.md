@@ -17,9 +17,10 @@
 * File transactions with FTP
 * Single view on the DefaultFrame (unsynced remote files)
     * Basic functions
-        * Upload using the "Open" menu under File
-        * Download by right-clicking one or more items and choosing "Download"
-        * Delete by right-clicking one or more items and choosing "Delete"
+        * Upload -> entry under File menu (ctrl+o)
+        * Download -> entry under File menu (ctrl+s) or popup menu via file table
+        * Delete -> entry under File menu (del) or popup menu via file table
+        * Create folder -> entry under File menu (ctrl+n)
     * Set a download folder from the Preferences menu, or get asked for one each time
 * On-the-fly encryption/decryption
     * Local files can be sent and retrieved to/from the FTP server, with on-the-fly (achieved with GCMCipher)
