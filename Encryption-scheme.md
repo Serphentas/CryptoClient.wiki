@@ -26,25 +26,22 @@ _Note: AES w/ GCM will be swapped for ChaCha20/Poly1305 due to the attack vector
 
 ### Encryption
 
-1. Create C at remote location
-2. K1 <- KDF(pw, S1 <- RNG(128))
-3. N1 <- RNG(256)
-4. C <- S1 + N1 + E(K1, N1, R <- RNG(256))
-5. K2 <- KDF(R, S2 <- RNG(128))
-6. N2 <- RNG(256)
-7. C <- S2 + N2 + E(K2, N2, P)
-6. Erase cryptographic parameters from memory (Kx, Sx, Nx, R, pw)
+1. K1 <- KDF(pw, S1 <- RNG(128))
+2. N1 <- RNG(256)
+3. C <- S1 + N1 + E(K1, N1, R <- RNG(256))
+4. K2 <- KDF(R, S2 <- RNG(128))
+5. N2 <- RNG(256)
+6. C <- S2 + N2 + E(K2, N2, P)
+7. Erase cryptographic parameters from memory (Kx, Sx, Nx, R, pw)
 
 ### Decryption
 
-1. Open C at remote location
-2. Create P on local system
-3. S1 <- C[0..127]
-4. N1 <- C[128..383]
-5. K1 <- KDF(pw, S1)
-6. rand <- E(K1, N1, C[384..639]
-7. S2 <- C[640..767]
-8. N2 <- C[768..1023]
-9. K2 <- KDF(R, S2)
-10. P <- E(K2, N2, C[1024..x]
-11. Erase cryptographic parameters from memory (Kx, Sx, Nx, R, pw)
+1. S1 <- C[0..127]
+2. N1 <- C[128..383]
+3. K1 <- KDF(pw, S1)
+4. rand <- E(K1, N1, C[384..639]
+5. S2 <- C[640..767]
+6. N2 <- C[768..1023]
+7. K2 <- KDF(R, S2)
+8. P <- E(K2, N2, C[1024..x]
+9. Erase cryptographic parameters from memory (Kx, Sx, Nx, R, pw)
