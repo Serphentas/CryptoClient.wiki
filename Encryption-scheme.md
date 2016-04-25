@@ -47,7 +47,7 @@ _Note: AES w/ GCM will probably be swapped for ChaCha20/Poly1305 due to the atta
 1. S1 <- C[1..128]
 2. N1 <- C[129..140]
 3. K1 <- KDF(pw, S1, 32)
-4. R <- E(K1, N1, C[141..412]
+4. R <- E(K1, N1, C[141..412])
 5. S2 <- C[413..540]
 6. N2 <- C[541..552]
 7. K2 <- KDF(R, S2, 32)
