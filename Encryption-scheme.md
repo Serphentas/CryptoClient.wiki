@@ -26,7 +26,8 @@ The client is responsible for encrypting/decrypting files as they are sent/recei
 * K KDF calls: CPU/RAM cost = 2^19, block size = 8, parallelization = 1
 
 _Note: AES w/ GCM will probably be swapped for ChaCha20/Poly1305 due to the attack vectors that affect GCM._
-_Note: the header induces an overhead of 553 bytes per file.
+
+Note: the header induces an overhead of 553 bytes per file.
 
 ### Encryption
 
