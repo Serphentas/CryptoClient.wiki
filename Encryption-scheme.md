@@ -22,8 +22,8 @@ The client is responsible for encrypting/decrypting files as they are sent/recei
 * S length: 1024 bits
 * N length: 96 bits
 * R length: 2048 bits
-* N KDF calls: CPU/RAM cost = 2^14, block size = 8, parallelization = 1
-* K KDF calls: CPU/RAM cost = 2^19, block size = 8, parallelization = 1
+* N KDF calls: N=2^14, r=16, p=1
+* K KDF calls: N=2^19, r=16, p=1
 
 _Note: AES w/ GCM will probably be swapped for ChaCha20/Poly1305 due to the attack vectors that affect GCM._
 
