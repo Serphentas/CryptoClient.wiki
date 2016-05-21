@@ -8,6 +8,7 @@ The client is responsible for encrypting/decrypting files as they are sent/recei
 * K - cipher key
 * S - salt
 * N - nonce
+* T - Unix epoch, in seconds
 * R - random byte array
 * pw - user password
 * V - encryption scheme version (allows future modifications while preserving backward compatibility)
@@ -22,8 +23,7 @@ The client is responsible for encrypting/decrypting files as they are sent/recei
 * S length: 1024 bits
 * N length: 96 bits
 * R length: 2048 bits
-* N KDF calls: N=2^14, r=16, p=1
-* K KDF calls: N=2^19, r=16, p=1
+* KDF calls: N=2^19, r=8, p=1
 
 _Note: AES w/ GCM will probably be swapped for ChaCha20/Poly1305 due to the attack vectors that affect GCM._
 
@@ -33,13 +33,12 @@ Note: the header induces an overhead of 553 bytes per file.
 
 1. S1 <- RNG(128)
 2. K1 <- KDF(pw, S1, 32)
-3. N <- KDF(RNG(256), RNG(256), 24)
-4. N1 <- N[0..11]
+4. N1 <- (T <- current Unix epoch)
 5. R <- RNG(256)
 6. C <- V + S1 + N1 + E(K1, N1, R)
 7. S2 <- RNG(128)
-8. K2 <- KDF(R, S2)
-9. N2 <- N[12..23]
+8. K2 <- KDF(R, S2, 32)
+9. N2 <- N1 + 1
 10. C <- S2 + N2 + E(K2, N2, P)
 11. Erase cryptographic parameters from memory (Kx, Sx, Nx, R, pw)
 
