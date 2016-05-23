@@ -1,6 +1,11 @@
 ## Table of contents
 * [Introduction](#introduction)
-* [Reminder on cryptosystems](#reminder)
+* [Reminder on cryptosystems](#reminder-on-cryptosystems)
+* [Attack goal](#attack-goal)
+    * [Recovering the encryption password](#recovering-the-encryption-password)
+    * [Recovering K2 to decrypt C](#recovering-k2-to-decrypt-c)
+    * [Exploiting key:nonce reuse](#exploiting-keynonce-reuse)
+        * [key:nonce reuse for K1 and N1](#keynonce-reuse-for-k1-and-n1)
 
 
 ### Introduction
@@ -24,7 +29,7 @@ At some point, any cryptosystem relies on a user-provided password. In most case
 
 Note: we assume that the attacker has an access to all the encrypted files
 
-#### Recovering the user password
+#### Recovering the encryption password
 
 Let C be the ciphertext of P, according to the [encryption scheme](https://github.com/Serphentas/CryptoClient/wiki/Encryption-scheme).
 
@@ -59,7 +64,7 @@ If we consider an entropy of 80 bits, the first setup would need `(7⋅2^80)/168
 
 All in all, the resistance against brute-force attack is tightly related to the strength of the password. For most people, assuming they use low entropy passwords, there might be a risk of password recovery. By simple choosing a strong password, the probability of such an event happening drops significantly.
 
-#### Cracking K2 to decrypt C
+#### Recovering K2 to decrypt C
 
 
 Let C be the ciphertext of P, according to the [encryption scheme](https://github.com/Serphentas/CryptoClient/wiki/Encryption-scheme).
