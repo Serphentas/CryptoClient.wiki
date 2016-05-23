@@ -96,12 +96,17 @@ Then, provided the two users share the same encryption password,
 
 `p(K1=K1' ∩ N1=N1') = p(S1=S1')*0=0`
 
-thus proving it is impossible for two encryption jobs to share the same key:nonce pair, as the nonce is time-based. However, there might exist what we call [simultaneous collisions]().
+thus proving it is impossible for two encryption jobs to share the same key:nonce pair, as the nonce is time-based. However, there might exist what we call [simultaneous collisions](#simultaneous-keynonce-reuse-for-k1-and-n1).
 
 ##### simultaneous key:nonce reuse for K1 and N1
 
 Let C be the ciphertext of P and C' the ciphertext of P', according to the [encryption scheme](https://github.com/Serphentas/CryptoClient/wiki/Encryption-scheme).
 
-Then, provided the two users share the same encryption password and that each of them encrypt a file at the exact same time,
+Then, provided the two users share the same encryption password and that each of them encrypts a file at the exact same time,
 
-`p(K1=K1' ∩ N1=N1') = p(S1=S1')*1 = `
+`p(K1=K1' ∩ N1=N1') = p(S1=S1')*1 = 2^-512`
+
+but since S2 is random, we expect a collision after 2^-256 encryption jobs. Hence, the probability of ever having a key:nonce reuse for K1 and N1 is 2^-256.
+
+If we take a more rational approach at the problem, we're trying to find out the probability of two distinct instances of the client (software-wise) getting the exact same 512 bits seed at the exact same time. Even if the two instances are running from the same machine, that would mean the CSPRNG's output is rather deterministic instead of being (pseudo)random. In this case, it would be wiser to worry about the host's RNG being compromised.
+
