@@ -7,7 +7,8 @@
     * [Exploiting key:nonce reuse](#exploiting-keynonce-reuse)
         * [key:nonce reuse for K1 and N1](#keynonce-reuse-for-k1-and-n1)
         * [simultaneous key:nonce reuse for K1 and N1](#simultaneous-keynonce-reuse-for-k1-and-n1)
-
+        * [key:nonce reuse for K2 and N2](#keynonce-reuse-for-k2-and-n2)
+        * [simultaneous key:nonce reuse for K2 and N2](#simultaneous-keynonce-reuse-for-k2-and-n2)
 
 ### Introduction
 
