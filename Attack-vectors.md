@@ -30,7 +30,7 @@ which would allow proper decryption of E(K1, S1, R). As S1 is known, the attacke
 * iterate through the whole keyspace, i.e. 2^256,
 * guess the right password.
 
-In the first case, assuming the key is found halfway through the lookup, the probability of success if equal to 2^-255.
+In the first case, assuming the key is found halfway through the lookup, the probability of success is equal to 2^-255.
 
 In the second case, assuming n bits of password entropy and that the right password is found halfway through, the attack will need to make 2^(n-1) trials. Each password guess has to be fed into scrypt, which uses `128*K1_KDF_N*8` bytes of RAM. Using the default values of N=21, this equals to 2GiB and an approximate derivation time of 7 seconds (~10 seconds with a i7 990X @ 4.2GHz w/ 32GiB DDR3 @ 1800 9-9-9-24).
 
