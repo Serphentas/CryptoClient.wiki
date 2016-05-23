@@ -1,4 +1,3 @@
-# Encryption scheme
 The client is responsible for encrypting/decrypting files as they are sent/received. The encryption scheme is defined here.
 
 As there might be other schemes in the future, each file carries a version byte. It allows the client to properly decrypt data that has been encrypted with legacy schemes. It also allows the user to choose another scheme instead of the most recent one, if need be (ex. compatibility reasons).
