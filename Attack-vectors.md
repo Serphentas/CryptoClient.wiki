@@ -88,7 +88,7 @@ Hence, it is more expensive to crack R directly that iterating through the whole
 
 #### Exploiting key:nonce reuse
 
-An attacker may use key:nonce reuses to forge fake ciphertexts and trick a user to enter his/her password to decrypt the fake ciphertext. He/she wouldn't notice anything strange, as the GCM authentication is broken in this case, but the attacker would be given the encryption password and thus be able to decrypt all this user's files.
+An attacker may use key:nonce reuses to forge fake ciphertexts and trick a user to enter his/her password to decrypt the fake encrypted file. He/she wouldn't notice anything strange, as the GCM authentication is broken in this case, but the attacker would be given the encryption password and thus be able to decrypt all this user's files.
 
 ##### key:nonce reuse for K1 and N1
 
@@ -133,6 +133,3 @@ Then, provided the two users share the same encryption password,
 but since R and S2 are random, we expect a collision after 2^-512 encryption jobs. Hence, the probability of ever having a key:nonce reuse for K1 and N1 is 2^-512.
 
 If we take a more rational approach at the problem, we're trying to find out the probability of two (or more) distinct instances of the client (software-wise) getting the exact same 512 bits seeds at the exact same time. Even if the two instances are running from the same machine, that would mean the CSPRNG's output is rather deterministic instead of being (pseudo)random. In this case, it would be wiser to worry about the host's RNG being compromised.
-
-
-
