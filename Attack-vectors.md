@@ -1,5 +1,7 @@
 ## Table of contents
 * [Introduction](#introduction)
+* [Reminder on cryptosystems](#reminder)
+
 
 ### Introduction
 
@@ -15,8 +17,8 @@ According to the [encryption scheme](https://github.com/Serphentas/CryptoClient/
 
 For crypto nerds and the most curious users out there, we have defined the different possible attacks against the client and calculated the probability of success in each case.
 
-### Reminder:
-At some point, any cryptosystem relies on a user-provided password. In most cases this is the weakest link in the chain, thus the easiest target. As such, a cryptosystem is only as secure as the user password.
+### Reminder on cryptosystems
+At some point, any cryptosystem relies on a user-provided password. In most cases this is the weakest link in the chain, thus the easiest target. As such, a cryptosystem is only as secure as the user password regardless of the underlying cryptographic primitives.
 
 ### Attack goal
 
