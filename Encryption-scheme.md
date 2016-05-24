@@ -15,31 +15,31 @@ As there might be other schemes in the future, each file carries a version byte.
 
 ### Notation
 
-P - plaintext
-C - ciphertext
-E - cipher engine, params: key, nonce, data
-K - cipher key
-S - salt
-N - nonce
-T - Unix epoch, in seconds
-R - random byte array
-pw - encryption password
-V - encryption scheme version (allows future modifications while preserving backward compatibility)
-RNG - random number generator, params: output size in bytes
-KDF - key derivation function (scrypt), params: password, salt, output size in bytes
+* P - plaintext
+* C - ciphertext
+* E - cipher engine, params: key, nonce, data
+* K - cipher key
+* S - salt
+* N - nonce
+* T - Unix epoch, in seconds
+* R - random byte array
+* pw - encryption password
+* V - encryption scheme version (allows future modifications while preserving backward compatibility)
+* RNG - random number generator, params: output size in bytes
+* KDF - key derivation function (scrypt), params: password, salt, output size in bytes
 
 ### Cryptographic constants
-Cipher: AES-256
-Mode of operation: GCM
-GCM tag length: 128 bits
-K length: 256 bits
-S length: 1024 bits
-N length: 96 bits
-R length: 2048 bits
-K1 KDF calls: N=2^21, r=8, p=1
-K2 KDF calls: N=2^19, r=8, p=1
-* for both cases, N is variable between 2^19 up to 2^128 with a default value of 21 for K1 and 19 for K2
-    * with 2^128 one would need 288230376151711744 YiB (yobibyte) of RAM
+* Cipher: AES-256
+* Mode of operation: GCM
+* GCM tag length: 128 bits
+* K length: 256 bits
+* S length: 1024 bits
+* N length: 96 bits
+* R length: 2048 bits
+* K1 KDF calls: N=2^21, r=8, p=1
+* K2 KDF calls: N=2^19, r=8, p=1
+    * for both cases, N is variable between 2^19 up to 2^128 with a default value of 21 for K1 and 19 for K2
+        * with 2^128 one would need 288230376151711744 YiB (yobibyte) of RAM
 
 Note: While AES-256 w/ GCM has proven to be secure for encryption up until now, we will add support for ChaCha20 w/ Poly1305 in the future as an alternative.
 
