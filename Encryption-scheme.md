@@ -1,22 +1,34 @@
+## Table of contents
+* [Introduction](#introduction)
+* [Notation](#notation)
+* [Cryptographic constants](#cryptographic-constants)
+* [Encryption](#encryption)
+    * [v00](#v00)
+* [Decryption](#decryption)
+    * [v00](#v00-1)
+
+### Introduction
+
 The client is responsible for encrypting/decrypting files as they are sent/received. The encryption scheme is defined here.
 
 As there might be other schemes in the future, each file carries a version byte. It allows the client to properly decrypt data that has been encrypted with legacy schemes. It also allows the user to choose another scheme instead of the most recent one, if need be (ex. compatibility reasons).
 
-**Notation**
-* P - plaintext
-* C - ciphertext
-* E - cipher engine, params: key, nonce, data
-* K - cipher key
-* S - salt
-* N - nonce
-* T - Unix epoch, in seconds
-* R - random byte array
-* pw - user password
-* V - encryption scheme version (allows future modifications while preserving backward compatibility)
-* RNG - random number generator, params: output size in bytes
-* KDF - key derivation function (scrypt), params: password, salt, output size in bytes
+### Notation
 
-**Cryptographic constants**
+P - plaintext
+C - ciphertext
+E - cipher engine, params: key, nonce, data
+K - cipher key
+S - salt
+N - nonce
+T - Unix epoch, in seconds
+R - random byte array
+pw - encryption password
+V - encryption scheme version (allows future modifications while preserving backward compatibility)
+RNG - random number generator, params: output size in bytes
+KDF - key derivation function (scrypt), params: password, salt, output size in bytes
+
+### Cryptographic constants
 * Cipher: AES-256
 * Mode of operation: GCM
 * GCM tag length: 128 bits
