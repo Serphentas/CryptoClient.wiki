@@ -15,14 +15,13 @@
 * Authentication over TLS and use scrypt for the password (or another decent KDF)
     * Three rounds:
         * The client sends its credentials to the authentication server. If correct and if an active subscription exists, the server replies with two tokens.
-        * The client sends back the two tokens, one for the control and one for the I/Oserver. If valid, the client sends an scrypt digest of its encryption password (!= login password) to the I/O server.
-            * This is just to check that the user does not enter a wrong encryption password, which would render file I/O impossible.
-        * _to do_ The client reads the reply from the I/O server. If positive, the connections to the control and I/O server are kept open and the service may now be used.
+        * The client sends back the two tokens, one for the control and one for the I/O server.
+        * If they are valid, the connections to the control and I/O server are kept open and the service may now be used.
 * Separate control and I/O channels
     * Allows to upload/download files and perform other tasks at the same time
     * Control
         * Basic functions (lsfile, lsdir, cd, cwd, mkdir, rename, rm, exists)
-        * Sharing (create and revoke links)
+        * _todo_ Sharing (create and revoke links)
     * I/O
         * Upload and download files
 * Single view on the DefaultFrame (unsynced remote files)
@@ -35,8 +34,8 @@
         * Rename -> popum menu via file table
     * Set a download folder from the Preferences menu, or get asked for one each time
 * On-the-fly encryption/decryption
-    * Local files can be sent and retrieved to/from the I/O server
-    * _to do_ The password that is used to derive each file's secret key is NOT the login password. Instead, a second password must be provided to perform encryption and decryption.
+    * Local files can be sent/retrieved to/from the I/O server
+    * The password that is used to derive each file's secret key is NOT the login password. Instead, a second password must be provided to perform encryption and decryption.
 
 ### Releases:
 **v2.1.0-beta**
