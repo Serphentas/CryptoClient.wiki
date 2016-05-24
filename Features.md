@@ -3,13 +3,14 @@
     * Content to be synced across all devices, whereas items on the DefaultFrame are managed individually
 * File/directory sharing via a unique access link, possibly protected by a password
     * ACLs
-* Drag and drop support for both DL and UL (from/to the client)
+* Add support for UTF-8 characters in filenames
 * UI adjustments
     * Options menu
     * Populate Preferences menu
+* API for developers
+* Drag and drop support for both DL and UL (from/to the client)
 * Benchmarking tool
 * Logging (for crashes, etc.)
-* API for developers
 
 ### Latest commit:
 * Authentication over TLS and use scrypt for the password (or another decent KDF)
