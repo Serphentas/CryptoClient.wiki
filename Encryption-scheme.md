@@ -29,15 +29,15 @@ RNG - random number generator, params: output size in bytes
 KDF - key derivation function (scrypt), params: password, salt, output size in bytes
 
 ### Cryptographic constants
-* Cipher: AES-256
-* Mode of operation: GCM
-* GCM tag length: 128 bits
-* K length: 256 bits
-* S length: 1024 bits
-* N length: 96 bits
-* R length: 2048 bits
-* K1 KDF calls: N=2^21, r=8, p=1
-* K2 KDF calls: N=2^19, r=8, p=1
+Cipher: AES-256
+Mode of operation: GCM
+GCM tag length: 128 bits
+K length: 256 bits
+S length: 1024 bits
+N length: 96 bits
+R length: 2048 bits
+K1 KDF calls: N=2^21, r=8, p=1
+K2 KDF calls: N=2^19, r=8, p=1
     * for both cases, N is variable between 2^19 up to 2^128 with a default value of 21 for K1 and 19 for K2
         * with 2^128 one would need 288230376151711744 YiB (yobibyte) of RAM
 
