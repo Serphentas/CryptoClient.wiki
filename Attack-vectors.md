@@ -12,11 +12,11 @@
 
 ### Introduction
 
-While most cryptographic primitives are themselves secure (i.e. not flawed by design), their implementation may be. That is, any system or protocol that uses these cryptographic primitives may be prone to an attack, depending on how is uses them.
+While most cryptographic primitives are themselves secure (i.e. not flawed by design), their implementations may be. That is, any system or protocol that employs these cryptographic primitives may be prone to an attack, depending on how is uses them.
 
 However, in the case of AES w/ GCM, there is an attack vector that cannot be eliminated if some rules are not followed (independent from the implementation). In particular, there should not be any two encryption jobs that use the same key:nonce pair (general rule for stream ciphers). Such reuse allows an attacker to do ciphertext forgery, leading to a catastrophic failure of the whole cryptosystem.
 
-As required in the [original paper](http://csrc.nist.gov/publications/nistpubs/800-38D/SP-800-38D.pdf) on page 18
+As required in the [original GCM whitepaper](http://csrc.nist.gov/publications/nistpubs/800-38D/SP-800-38D.pdf) on page 18
 
 >the probability that the authenticated encryption ever will be invoked with the same IV and the same key on two (or more) distinct sets of input data shall be no greater than 2^-32.
 
@@ -25,7 +25,7 @@ According to the [encryption scheme](https://github.com/Serphentas/CryptoClient/
 For crypto nerds and the most curious users out there, we have defined the different possible attacks against the client and calculated the probability of success in each case.
 
 ### Reminder on cryptosystems
-At some point, any cryptosystem relies on a user-provided password. In most cases, this is the weakest link in the chain, thus the easiest target. As such, a cryptosystem is only as secure as the user password regardless of the underlying cryptographic primitives (except if these are weaker).
+At some point, any cryptosystem relies on a user-provided password. In most cases, this is the weakest link in the security chain, thus the easiest target. As such, a cryptosystem is only as secure as the user password regardless of the underlying cryptographic primitives (except if these are weaker).
 
 ### Attack goal
 
@@ -46,17 +46,17 @@ which would allow proper decryption of E(K1, S1, R). As S1 is known, the attacke
 
 In the first case, assuming the key is found halfway through the lookup, the probability of success is equal to 2^-255.
 
-In the second case, assuming n bits of password entropy and that the right password is found halfway through the lookup, the attacker will need to make 2^(n-1) trials. Each password guess has to be fed into scrypt, which uses `128*K1_KDF_N*8` bytes of RAM. Using the default values of N=21, this equals to 2GiB and an approximate derivation time of 7 seconds (~10 seconds with a i7 990X @ 4.2GHz w/ 32GiB DDR3 @ 1800 9-9-9-24).
+In the second case, assuming n bits of password entropy and that the right password is found halfway through the lookup, the attacker will need to make 2^(n-1) trials. Each password guess has to be fed into scrypt, which uses `128*K1_KDF_N*8` bytes of RAM. Using the default values of N=21, this equals to 2GiB and an approximate derivation time of 7 seconds (~10 seconds with an Intel i7 990X @ 4.2GHz w/ 24GiB DDR3 @ 1800 9-9-9-24).
 
 Assuming the attacker has the ability to buy the following system:
 * [SuperMicro 2048U-RTR4](http://www.supermicro.com/products/system/2U/2048/SYS-2048U-RTR4.cfm)
 * 4x [Xeon® E5-4669](http://ark.intel.com/products/85766/Intel-Xeon-Processor-E5-4669-v3-45M-Cache-2_10-GHz)
 
-then he/she would be able to compute `(18*2*4)-1=143` hashes at a time, per node. We multiply the number of cores by 2 because of hyper-threading and by 4 because there are 4 sockets, and we reserve one core for the OS it the server might be running. Since a standard scrypt derivation needs 2GiB of RAM, the system needs at least `143*2=286`GiB.
+then he/she would be able to compute `(18*2*4)-1=143` hashes at a time, per node. We multiply the number of cores by 2 because of hyper-threading and by 4 because there are 4 sockets, and we reserve one core for the OS. Since a standard scrypt derivation needs 2GiB of RAM, the system needs at least `143*2=286`GiB.
 
-Using the ThinkMate© website as a reference, the base system would cost around 41K USD according to this [build](http://www.thinkmate.com/system/ultra-superserver-2048u-rtr4/147642). The Tianhe-2 supercomputer has 16K nodes, according to [Wikipedia](https://en.wikipedia.org/wiki/Tianhe-2). If the attacker wants to buy this many nodes, it would cost him/her `16000*41000=656` million USD (without taking all the other costs into account, such as location, staff, installation, maintenance, cooling, power, etc.).
+Using the ThinkMate© website as a reference, the base system would cost around 41K USD according to this [build](http://www.thinkmate.com/system/ultra-superserver-2048u-rtr4/147642). The Tianhe-2 supercomputer has 16K nodes, according to [Wikipedia](https://en.wikipedia.org/wiki/Tianhe-2). If the attacker wants to buy this many nodes, it would cost him/her `16000*41000=656` million USD. Factoring other costs, such as housing, staff, installation, maintenance, cooling and power, we estimate a 25% increase which translates into 820 million USD.
 
-With this installation, the attacker can perform `16000*143=2288000` hashes at a time. Each hash takes about 7 seconds. Assuming a low entropy of 40 bits according to [this study](http://research.microsoft.com/pubs/74164/www2007.pdf), finding the right password would take `(7*2^39)/2288000=~1681945` seconds. This translates into about 19 days. Thus, at attacker can successfully recover the user password in 19 days, provided he/she has 656 million USD at disposal.
+With this installation, the attacker can perform `16000*143=2288000` hashes at a time. Each hash takes about 7 seconds. Assuming a low entropy of 40 bits according to [this study](http://research.microsoft.com/pubs/74164/www2007.pdf), finding the right password would take `(7*2^39)/2288000=~1681945` seconds. This translates into about 19 days. Thus, at attacker can successfully recover the user password in 19 days, provided he/she has 820 million USD at disposal.
 
 An alternative configuration would use [TILE-Gx72™](https://www.mellanox.com/page/products_dyn?product_family=238) processors, which have 72 cores. Assuming a 4-way node, the cracking speed would be double but the amount of RAM needed would also double, thus make the whole operation more expensive.
 
