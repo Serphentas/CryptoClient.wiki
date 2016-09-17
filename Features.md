@@ -1,12 +1,7 @@
 ### To do:
 * Synced folder (synced remote files)
     * Content to be synced across all devices, whereas items on the DefaultFrame are managed individually
-* File/directory sharing via a unique access link, possibly protected by a password
-    * ACLs
-* Add support for UTF-8 characters in filenames
-* UI adjustments
-    * Options menu
-    * Populate Preferences menu
+* ACLs for shared files
 * API for developers
 * Drag and drop support for both DL and UL (from/to the client)
 * Benchmarking tool
